@@ -4,7 +4,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 
 | 日本語 | English |
 | :--- | :--- |
-| 動画や音声のファイル形式を変換するアプリです。<br>曲のテンポ（BPM）も自動で測れます。 | Convert audio and video files.<br>Detect the tempo (BPM) of your music. |
+| 動画や音声を変換したり、必要なところだけ切り抜いたりできます。曲のテンポ（BPM）も自動で測れます。 | Convert audio and video, trim clips without re-encoding, and detect the tempo (BPM) of your music. |
 | **[最新版をダウンロード（.exe）](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** | **[Download the latest version (.exe)](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** |
 | ダウンロードしたファイルを開いて、<br>「**取得して開始**」をクリックしてください。 | Open the file and select **ENG**.<br>Then click **Download and install**. |
 | 初回は約255 MBのダウンロードが必要です。 | Setup downloads about 255 MB. |
@@ -19,7 +19,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 2. 「取得して開始」をクリックすると、必要なファイル（約255 MB）のダウンロードが始まります。画面が英語で表示されたら、右上の「日本語」で切り替えられます。
 3. 準備が終わったら、「フォルダを選択」をクリックして、変換したファイルの保存先を決めます。Windows のビデオフォルダも選べます。
 
-初めて使う場合は、ZIP ファイルや `latest.json` をダウンロードする必要はありません。
+最初にダウンロードするのは `MediaConverter.exe` だけです。同じフォルダに ZIP や `latest.json` を置く必要はありません。
 
 保存先やファイル形式、画質、音質、テーマは、アプリを閉じても次回に引き継がれます。設定ファイルは自動で作成されます。
 
@@ -34,9 +34,21 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 
 音声は `MediaConverter/Audio`、動画は `MediaConverter/Video` に保存されます。変換が終わったら「保存先を開く」をクリックすると、保存したファイルを確認できます。
 
+「設定」→「ハードウェアアクセラレーションを有効」は最初からオンです。対応する GPU を使って MP4 の変換を高速化します。GPU が使えないときは自動で CPU に切り替わります。
+
+### 必要なところだけ切り抜く
+
+1. **編集**タブに動画や音声をドラッグ＆ドロップします。変換したファイルは、変換結果の「このファイルを編集」から開けます。
+2. 動画を開くと、キーフレームの位置に縦線が表示されます。虫眼鏡で再生位置の周辺を拡大できます。切りたい場所を選び、「分割位置」に表示される時刻を確認して「分割」を押します。
+3. 残したい区間にチェックを付け、「選択した区間を保存」を押します。元のファイルと同じフォルダに、`試合 cut.mp4` のような名前で保存されます。複数の区間を選ぶと、それぞれ別のファイルになります。
+
+映像や音声を再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻と分割位置がずれることがあります。字幕やチャプターは引き継ぎません。
+
+**設定 → 編集**で、保存先や、書き出したあとに元のファイルを残すかどうかを選べます。初期設定では元のファイルを残します。作業の途中で閉じても、同じ素材を開けば続きから編集できます。
+
 ### アプリを更新する
 
-起動時に更新の案内が出たら「更新して開く」をクリックします。v1.0.2 をお使いの方は「はい」を選んでください。画面上部の「更新を確認」からも更新できます。起動時の確認は、この画面でオフにできます。
+起動時に更新の案内が出たら「更新して開く」をクリックします。v1.0.2 をお使いの方は「はい」を選んでください。画面上部の「更新を確認」からも更新できます。起動時の確認をオフにするには、右上の「設定」を開きます。
 
 更新後の初回起動時に、主な変更点をお知らせします。詳しくは[更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases)をご覧ください。
 
@@ -57,7 +69,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 </details>
 
 <details>
-<summary><strong>English</strong> · Setup, updates and requirements</summary>
+<summary><strong>English</strong> · Setup, editing, updates and requirements</summary>
 
 ### Get started
 
@@ -78,9 +90,21 @@ WAV and FLAC default to **Keep source quality**. Turn it off to set the sample r
 
 Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`. Click **Open folder** to find your file.
 
+**Enable hardware acceleration** is on by default in **Settings**. The app uses a compatible GPU to speed up MP4 encoding and switches to the CPU automatically when needed.
+
+### Trim a video or audio file
+
+1. Drop a file into the **Edit** tab. After a conversion, you can also click **Edit this file**.
+2. For video, vertical lines mark keyframes. Use the magnifying glass to zoom in around the playhead. Choose a position, check **Cut point**, and click **Split**.
+3. Check the segments you want to keep and click **Save selected segments**. The app saves each segment as a separate file next to the original, with a name like `Match cut.mp4`.
+
+Cuts snap to video keyframes or audio packet boundaries so you can trim without re-encoding. The actual cut may be earlier or later than the time you choose. Subtitles and chapters aren’t included.
+
+Open **Settings → Edit** to change where clips are saved and what happens to the original. The app keeps the original by default. If you close the app mid-edit, reopen the same file to pick up where you left off.
+
 ### Update the app
 
-When prompted at startup, choose **Update and restart** (**Yes** in v1.0.2). You can also click **Check for updates** in the app. To turn off automatic checks, disable **Check for updates on startup** there.
+When prompted at startup, choose **Update and restart** (**Yes** in v1.0.2). You can also click **Check for updates** in the app. To turn off automatic checks, open **Settings** and disable **Check for updates on startup**.
 
 After an update, the app shows the highlights once. See the [release history](https://github.com/nxezewski-dev/MediaConverter/releases) for details.
 
