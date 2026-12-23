@@ -21,7 +21,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 
 最初にダウンロードするのは `MediaConverter.exe` だけです。同じフォルダに ZIP や `latest.json` を置く必要はありません。
 
-保存先やファイル形式、画質、音質、テーマは、アプリを閉じても次回に引き継がれます。設定ファイルは自動で作成されます。
+画面右上の「設定」の左にある色見本から、テーマを切り替えられます。保存先やファイル形式、画質、音質、テーマは、次にアプリを開いたときも引き継がれます。
 
 ### 動画や音声を変換する
 
@@ -39,10 +39,12 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 ### 必要なところだけ切り抜く
 
 1. **編集**タブに動画や音声をドラッグ＆ドロップします。変換したファイルは、変換結果の「このファイルを編集」から開けます。
-2. 動画を開くと、キーフレームの位置に縦線が表示されます。虫眼鏡で再生位置の周辺を拡大できます。切りたい場所を選び、「分割位置」に表示される時刻を確認して「分割」を押します。
-3. 残したい区間にチェックを付け、「選択した区間を保存」を押します。元のファイルと同じフォルダに、`試合 cut.mp4` のような名前で保存されます。複数の区間を選ぶと、それぞれ別のファイルになります。
+2. タイムラインをクリックするか、時刻を入力します。動画では、上の青い目盛りがキーフレーム、黄色い◆が「分割候補」です。目盛りが重なって見えるときは、虫眼鏡のボタンで拡大できます。
+3. 「分割候補」の時刻を確認し、「分割」をクリックするか `B` キーを押します。分割した場所に境界線が入り、ドラッグで位置を調整できます。
+4. 残したい区間にチェックを付けます。タイムラインと一覧の色・番号は共通です。区間を右クリックすると、その区間を再生したり、「この区間だけを選択」で残す区間を一つに絞ったりできます。
+5. 「選択した区間を保存」をクリックします。斜線の付いた区間は保存されません。初期設定では、元のファイルと同じフォルダに `試合 cut.mp4` のような名前で保存されます。複数選ぶと、区間ごとに別のファイルになります。
 
-映像や音声を再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻と分割位置がずれることがあります。字幕やチャプターは引き継ぎません。
+映像や音声は再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻から少しずれることがあります。字幕やチャプター、2本目以降の映像トラックは引き継ぎません。
 
 **設定 → 編集**で、保存先や、書き出したあとに元のファイルを残すかどうかを選べます。初期設定では元のファイルを残します。作業の途中で閉じても、同じ素材を開けば続きから編集できます。
 
@@ -77,7 +79,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;WAV&nbsp;·&nbsp;M4A&n
 2. Select **ENG** in the top right, then click **Download and install**. The app downloads about 255 MB of required software.
 3. Click **Choose folder** to select where to save your files, or select **Use the Videos folder**.
 
-The app creates its own settings files. It remembers your format, video and audio settings, and theme for your Windows account on this PC.
+Choose a theme using the swatches next to **Settings**. The app remembers your save location, format, audio and video settings, and theme on this PC.
 
 ### Convert audio or video
 
@@ -95,10 +97,12 @@ Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`. Click 
 ### Trim a video or audio file
 
 1. Drop a file into the **Edit** tab. After a conversion, you can also click **Edit this file**.
-2. For video, vertical lines mark keyframes. Use the magnifying glass to zoom in around the playhead. Choose a position, check **Cut point**, and click **Split**.
-3. Check the segments you want to keep and click **Save selected segments**. The app saves each segment as a separate file next to the original, with a name like `Match cut.mp4`.
+2. Click the timeline or enter a time. For video, blue ticks mark keyframes and a yellow diamond marks the **Proposed cut**. Use the magnifying glass to zoom in if the ticks are close together.
+3. Check the proposed time and click **Split** or press `B`. Drag the new boundary to adjust the cut.
+4. Check the segments you want to keep. Colors and numbers match across the timeline and the list. Right-click a segment to preview it or choose **Select only this segment**.
+5. Click **Save selected segments**. Striped segments are skipped. By default, the app saves each selected segment as a separate file next to the original, with a name like `Match cut.mp4`.
 
-Cuts snap to video keyframes or audio packet boundaries so you can trim without re-encoding. The actual cut may be earlier or later than the time you choose. Subtitles and chapters aren’t included.
+Cuts snap to video keyframes or audio packet boundaries so you can trim without re-encoding. The actual cut may be earlier or later than the time you choose. Subtitles, chapters, and additional video tracks aren’t included.
 
 Open **Settings → Edit** to change where clips are saved and what happens to the original. The app keeps the original by default. If you close the app mid-edit, reopen the same file to pick up where you left off.
 
