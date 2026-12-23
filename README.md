@@ -1,53 +1,43 @@
 # Media Converter
 
-**[Windows x64 版をダウンロード · v1.0.0 ZIP](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**　｜　[最新版と更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases/latest)　｜　[English](#english)
+動画や音声をMP4・MP3・WAV・M4Aに変換できるWindowsアプリです。曲のBPMも自動で解析します。
 
-URL や手元のファイルを MP3・MP4・WAV・M4A に変換し、音楽の BPM と拍の位置を調べられます。日本語と英語に対応しています。
+**[Windows版をダウンロード（ZIP）](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**　v1.0.0 · [更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases)
 
-## 初めて使うとき
+## 使い方
 
-1. 上の ZIP を「すべて展開」して `MediaConverter.exe` を開きます。
-2. 「日本語」または「ENG」を選び、「取得して開始」を押します。初回は必要なプログラムを各配布元から取得します。
-3. 「フォルダを選択」で保存先を選びます。「ビデオ」を使うこともできます。次回からは同じ exe を開くだけです。
+ZIPを展開して `MediaConverter.exe` を開きます。初回は「取得して開始」を押して、保存先を選んでください。
 
-Windows 10 / 11 の x64 版と .NET Framework 4.8 系を想定しています。初回は約 255 MB の通信と、素材の保存分に加えて 1 GB 以上の空き容量が必要です。Windows のコード署名証明書は付いていません。入手元を確認できないファイルは実行しないでください。
+- **URLから**　形式を選んで、YouTubeやX、SoundCloudなどのリンクを貼ると保存が始まります。
+- **PCから**　ファイルをドロップし、形式を選んで「変換して保存」を押します。
 
-## 変換する
+音声は `MediaConverter/Audio`、動画は `MediaConverter/Video` に保存されます。
 
-- **URL**　出力形式を選んでからリンクを貼ると保存が始まります。YouTube の単体動画、X の動画付き投稿、SoundCloud の単体曲、音声・動画ファイルへの直接リンクに対応します。
-- **ファイル**　手元の素材を選択するかドロップして「変換して保存」を押します。動画は元の解像度を保って再エンコードします。
-- **MP4**　フレームレートは Original / 30fps / 60fps から選べます。30fps を 60fps にするときはフレームを複製します。YouTube では配信されている範囲で最大 4K まで選べます。音声だけの素材から MP4 を作ると波形付きの動画になります。
+<details>
+<summary>動作環境と注意点</summary>
 
-指定した場所に次のフォルダを作り、出力形式ごとに自動で保存します。
+- Windows 10 / 11（64ビット、x64）・.NET Framework 4.8
+- 初回は約255 MBのダウンロードと、1 GB以上の空き容量が必要です。
+- 新しいバージョンが出ると、起動時にお知らせします。
+- Windowsのコード署名証明書は付いていません。
+- 保存や利用が許可されている素材をお使いください。
 
-```text
-MediaConverter/
-├── Audio/    MP3 · WAV · M4A
-└── Video/    MP4
-```
+</details>
 
-「保存先を変更」は次の変換から有効です。既存のファイルは移動せず、同じ名前があれば連番が付きます。変換結果の隣の `.beats.json` に、先頭 3 分までの推定 BPM と拍の時刻を保存します。拍が分からない場合にも変換結果は残ります。
+<details>
+<summary>English</summary>
 
-保存・利用が許可された素材だけに使用してください。配信元の仕様や視聴制限によって取得できない場合があります。URL は 30 分まで、音声出力時は 1 GiB、MP4 出力時は 8 GiB までです。手元のファイルは 60 分・8 GiB までです。
+**[Download for Windows x64 (ZIP)](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**
 
-## アップデート
+Convert video and audio to MP4, MP3, WAV or M4A and automatically detect the BPM of a song.
 
-起動時に新しい版があればお知らせします。「更新を確認」を押すと、その場で最新の公開版を確認できます。URL の入力や GitHub へのログインは不要です。
+Extract the ZIP and open `MediaConverter.exe`. Select **ENG**, click **Download and start**, then choose a folder.
 
-- 新しい版があれば「更新して開く」を押してください。更新情報の署名とファイルを検証し、アプリが新版に切り替わります。
-- 「起動時に更新を確認する」で自動確認を切り替えられます。「ZIPから更新」では、新しい配布用 ZIP を展開せずに指定できます。
-- 配布を始める前の試用版を使っていた場合は、初回だけこのページの ZIP を新しいフォルダに展開し、そちらの exe を開いてください。
+- **URL** — Choose a format and paste a link to start saving.
+- **File** — Drop a file, choose a format and click **Convert and save**.
 
-手元のファイルの変換・解析はこの PC で行います。初回セットアップ、URL からの取得、更新の確認と適用にはインターネット接続を使います。
+Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`.
 
-## English
+First setup downloads about 255 MB and needs 1 GB of free space. The executable is unsigned. Only save content you have permission to use.
 
-**[Download Media Converter v1.0.0 for Windows x64 (ZIP)](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**
-
-Extract the ZIP, open `MediaConverter.exe`, select **ENG** and click **Download and start**. The first setup downloads about 255 MB and needs at least 1 GB of free space in addition to your media. The executable does not have a Windows code signing certificate. Only run files from a source you trust.
-
-Choose a parent folder. The app remembers your choice and creates `MediaConverter/Audio` for MP3, WAV and M4A, and `MediaConverter/Video` for MP4. Use **Change folder** to choose a new location for future conversions.
-
-Select the output format, then paste a supported URL or choose a local file. Only save content you have permission to use. Local conversion and BPM analysis run on your PC. The adjacent `.beats.json` file contains beat times and a BPM estimate for up to the first three minutes.
-
-Click **Check for updates** to check the latest release. If an update is available, choose **Update and open**. The app verifies the update and opens the new version. No GitHub sign-in is required.
+</details>
