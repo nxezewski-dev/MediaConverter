@@ -2,7 +2,7 @@
 
 動画や音声をMP4・MP3・WAV・M4Aに変換できるWindowsアプリです。曲のBPMも自動で解析します。
 
-**[Windows版をダウンロード（ZIP）](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**　v1.0.0 · [更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases)
+**[Windows版をダウンロード（ZIP）](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.1/MediaConverter-v1.0.1-win-x64.zip)**　v1.0.1 · [更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases)
 
 ## 使い方
 
@@ -27,17 +27,17 @@ ZIPを展開して `MediaConverter.exe` を開きます。初回は「取得し�
 <details>
 <summary>English</summary>
 
-**[Download for Windows x64 (ZIP)](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.0/MediaConverter-v1.0.0-win-x64.zip)**
+**[Download for Windows x64 (ZIP)](https://github.com/nxezewski-dev/MediaConverter/releases/download/v1.0.1/MediaConverter-v1.0.1-win-x64.zip)**
 
-Convert video and audio to MP4, MP3, WAV or M4A and automatically detect the BPM of a song.
+Convert audio and video to MP4, MP3, WAV, or M4A. Media Converter also detects each track’s BPM.
 
-Extract the ZIP and open `MediaConverter.exe`. Select **ENG**, click **Download and start**, then choose a folder.
+Extract the ZIP and open `MediaConverter.exe`. Select **ENG**, click **Download and install**, then choose a folder.
 
-- **URL** — Choose a format and paste a link to start saving.
+- **URL** — Choose a format and paste a link to start the conversion.
 - **File** — Drop a file, choose a format and click **Convert and save**.
 
 Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`.
 
-First setup downloads about 255 MB and needs 1 GB of free space. The executable is unsigned. Only save content you have permission to use.
+The initial download is about 255 MB. You’ll need at least 1 GB of free space. The app isn’t digitally signed for Windows. Only save content you have permission to use.
 
 </details>
