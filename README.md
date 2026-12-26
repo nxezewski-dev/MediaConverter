@@ -36,7 +36,9 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 
 動画は **Video** から H.264・H.265（HEVC）・AV1 を選べます。保存形式はすべて MP4 です。迷ったら、多くの機器で再生できる H.264 を選んでください。
 
-MP4 の「音質」では、音声のビットレートを 128・192・256・320 kbps から選べます。初期設定は AAC 256 kbps です。
+MP4 では「**元の音声を優先**」が初期設定でオンになっています。映像を変換しても、対応する AAC 音声は再エンコードせずにそのまま保存します。音声をそのまま使えない場合は AAC 256 kbps に変換します。ファイルサイズの上限を指定すると、必要に応じて音声のビットレートも下がります。
+
+音質を自分で指定するには「元の音声を優先」をオフにしてください。128・192・256・320 kbps から選べます。一度オンにしても、手動で選んだ値は記憶されます。この設定は「編集」での保存には影響しません。
 
 音声は `MediaConverter/Audio`、動画は `MediaConverter/Video` に保存されます。変換が終わったら「保存先を開く」をクリックすると、保存したファイルを確認できます。
 
@@ -126,7 +128,9 @@ Choose MP3, M4A, WAV, or FLAC under **Audio**. The **Video** options all save MP
 - **From a URL** — Choose a format and paste a YouTube, X, SoundCloud, or direct media link. By default, conversion starts as soon as you paste.
 - **From your PC** — Drop a file into the app, choose a format, and click **Convert and save**.
 
-For MP4 files, **Audio quality** lets you choose 128, 192, 256, or 320 kbps. The default is 256 kbps AAC.
+**Prefer Source Audio** is on by default for MP4 conversions. The app copies compatible AAC audio without re-encoding it, even when you change the video codec. Other audio is converted to 256 kbps AAC. If you set a file size limit, the app may lower the audio bitrate to fit.
+
+To choose 128, 192, 256, or 320 kbps yourself, turn off **Prefer Source Audio**. The app remembers your previous bitrate. This setting only applies to **Convert**.
 
 WAV and FLAC default to **Keep source quality**. Turn it off to set the sample rate and bit depth.
 
