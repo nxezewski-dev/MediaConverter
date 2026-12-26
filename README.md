@@ -4,7 +4,7 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 
 | 日本語 | English |
 | :--- | :--- |
-| 動画や音声の変換、切り抜き、結合ができるWindowsアプリです。曲のテンポ（BPM）も自動で解析します。 | Convert audio and video, trim and join compatible clips without re-encoding, and detect BPM. |
+| 動画や音声を変換・切り抜き・結合できるWindowsアプリです。動画のサイズ指定や曲のテンポ（BPM）の自動解析にも対応しています。 | Convert audio and video, trim and join compatible clips, compress videos to fit a file size limit, and detect BPM. |
 | **[最新版をダウンロード（.exe）](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** | **[Download the latest version (.exe)](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** |
 | ダウンロードした `MediaConverter.exe` を開き、<br>「**取得して開始**」をクリックします。 | Open `MediaConverter.exe`, select **ENG**,<br>then click **Download and install**. |
 | 初回は約255 MBのダウンロードが必要です。 | Setup downloads about 255 MB. |
@@ -36,6 +36,8 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 
 動画は **Video** から H.264・H.265（HEVC）・AV1 を選べます。保存形式はすべて MP4 です。迷ったら、多くの機器で再生できる H.264 を選んでください。
 
+MP4 の「音質」では、音声のビットレートを 128・192・256・320 kbps から選べます。初期設定は AAC 256 kbps です。
+
 音声は `MediaConverter/Audio`、動画は `MediaConverter/Video` に保存されます。変換が終わったら「保存先を開く」をクリックすると、保存したファイルを確認できます。
 
 「設定」→「ハードウェアアクセラレーションを有効」は最初からオンです。対応する GPU を使って MP4 の変換を高速化します。GPU が使えないときは自動で CPU に切り替わります。
@@ -50,9 +52,13 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 
 **途中だけカットして、前後をつなぐには**　残す区間を2つ以上選び、「**1つに結合**」→「**1つにまとめて保存**」をクリックします。たとえば1番と3番を選ぶと、2番を除いた1本の動画になります。
 
-映像や音声は再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻から少しずれることがあります。字幕やチャプター、2本目以降の映像トラックは引き継ぎません。
+「分割をすべて解除」を押すと、今のタブの分割をまとめて取り消せます。元に戻すには `Ctrl+Z` を押します。
 
-**設定 → 編集**で、保存先や、書き出したあとに元のファイルを残すかどうかを選べます。初期設定では元のファイルを残します。作業の途中で閉じても、同じ素材を開けば続きから編集できます。
+「サイズ上限」が「制限なし」のときは、再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻から少しずれることがあります。字幕やチャプター、2本目以降の映像トラックは引き継ぎません。
+
+作業の途中で閉じても、同じ素材を開けば続きから編集できます。保存先や、保存後に編集記録を消すかどうかは **設定 → 編集** で変更できます。
+
+元のファイルは初期設定では残ります。「**保存後に元のファイルをごみ箱に移動**」をオンにすると、1つの素材から選んだ区間をすべて無劣化で保存したあとに、元のファイルをごみ箱に移します。必要なときはごみ箱から復元できます。ごみ箱が使えない場合は元の場所に残ります。
 
 ### 複数のファイルをつなげる
 
@@ -64,6 +70,17 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 初期設定では、先頭のタブのファイルと同じフォルダに `試合 joined.mp4` のような名前で保存されます。複数のファイルを結合した場合は、ごみ箱に移す設定がオンでも、元のファイルはすべて残ります。
 
 再エンコードせずに結合できるのは、形式やコーデック、解像度、映像の向き、音声の設定などが合うファイルです。選んだ区間の合計で **60分・8 GiB** までです。タブの並びは、アプリを閉じるとリセットされます。
+
+### 動画を指定したサイズ以内に収める
+
+- **変換**では、MP4 を選び、**Video** の右にある「**出力ファイルサイズの上限**」を開きます。10・20・50・100 MB から選ぶか、1〜1000 MB の整数を入力します。この設定は次回も引き継がれます。
+- **編集**では、「**サイズ上限**」からサイズを指定し、映像コーデックを選んで「**適用**」を押します。H.264（初期設定）・H.265・AV1 から選べます。新しく開いた動画は「制限なし」で始まります。
+
+**上限は保存するファイルごとに適用されます。** たとえば上限を 20 MB にして2つの区間を個別に保存すると、それぞれが 20 MB 以内になります。結合する場合は、完成した1本が 20 MB 以内になります。保存後はファイル名の横で1本ずつサイズを確認できます。
+
+「編集」でサイズを指定すると、動画を再エンコードして MP4 に圧縮します。音声がある場合は先頭の音声トラックだけを AAC 128 kbps で保存します。ごみ箱の設定にかかわらず、元のファイルは残ります。
+
+上限に合わせてビットレートを調整するため、画質が下がることがあります。収まらない場合は上限を大きくするか、動画を短くしてください。1 MB は 1,000,000 バイトです。
 
 ### アプリを更新する
 
@@ -109,6 +126,8 @@ Choose MP3, M4A, WAV, or FLAC under **Audio**. The **Video** options all save MP
 - **From a URL** — Choose a format and paste a YouTube, X, SoundCloud, or direct media link. By default, conversion starts as soon as you paste.
 - **From your PC** — Drop a file into the app, choose a format, and click **Convert and save**.
 
+For MP4 files, **Audio quality** lets you choose 128, 192, 256, or 320 kbps. The default is 256 kbps AAC.
+
 WAV and FLAC default to **Keep source quality**. Turn it off to set the sample rate and bit depth.
 
 Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`. Click **Open folder** to find your file.
@@ -125,9 +144,13 @@ Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`. Click 
 
 **To cut out the middle and keep one file**, select two or more segments and choose **Join into one** → **Save as one file**. For example, keep segments 1 and 3 to remove segment 2.
 
-Cuts snap to video keyframes or audio packet boundaries so you can trim without re-encoding. The actual cut may be earlier or later than the time you choose. Subtitles, chapters, and additional video tracks aren’t included.
+Click **Clear all cuts** to remove all cuts in the current tab. Press `Ctrl+Z` to undo.
 
-Open **Settings → Edit** to change where clips are saved and what happens to the original. The app keeps the original by default. If you close the app mid-edit, reopen the same file to pick up where you left off.
+With **Size limit** set to **No limit**, clips are saved without re-encoding. Cuts snap to video keyframes or audio packet boundaries. The actual cut may be earlier or later than the time you choose. Subtitles, chapters, and additional video tracks aren’t included.
+
+If you close the app mid-edit, reopen the same file to pick up where you left off. Open **Settings → Edit** to change where clips are saved or clear saved edits after export.
+
+The app keeps originals by default. If you enable **Move the original to the Recycle Bin after export**, the app moves the original only after all selected segments from a single file have been saved without re-encoding. You can restore it from the Recycle Bin. If the Recycle Bin is unavailable, the original stays in its folder.
 
 ### Join multiple files
 
@@ -139,6 +162,17 @@ Open **Settings → Edit** to change where clips are saved and what happens to t
 By default, the result is saved next to the first file, with a name like `Match joined.mp4`. Joining multiple files always keeps all originals, even if the Recycle Bin option is on.
 
 To join files without re-encoding, their formats, codecs, resolutions, video orientation, and audio settings must be compatible. The combined selection is limited to **60 minutes and 8 GiB**. Tab order resets when you close the app.
+
+### Fit a video within a file size limit
+
+- In **Convert**, choose an MP4 format, then click **Output file size limit** next to **Video**. Pick 10, 20, 50, or 100 MB, or enter a whole number from 1 to 1,000 MB. The app remembers this setting.
+- In **Edit**, click **Size limit**, choose a size and a video codec, then click **Apply**. Choose H.264 (default), H.265, or AV1. Each new video starts with **No limit**.
+
+**The limit applies to each output file.** With a 20 MB limit, two clips saved separately can each be up to 20 MB. Join them and the whole video will fit within 20 MB. After export, you can see each clip’s size next to its file name.
+
+Setting a limit in **Edit** re-encodes the video as an MP4. If there’s audio, only the first audio track is saved, as 128 kbps AAC. The original stays in place even if the Recycle Bin option is on.
+
+Lowering the bitrate to meet the limit can reduce picture quality. If a video won’t fit, increase the limit or shorten the clip. One MB is 1,000,000 bytes.
 
 ### Update the app
 
