@@ -1,6 +1,6 @@
 # Media Converter
 
-Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&nbsp;·&nbsp;FLAC
+Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MKV&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&nbsp;·&nbsp;FLAC
 
 | 日本語 | English |
 | :--- | :--- |
@@ -30,13 +30,17 @@ Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&n
 ### 動画や音声を変換する
 
 - **パソコンにあるファイルを変換するには**、「ファイル」タブを開き、変換したいファイルをドラッグ＆ドロップします。保存形式を選んで「変換して保存」をクリックします。
-- **URLから保存するには**、先に保存形式を選んでから「URL」欄にリンクを貼り付けます。初期設定では、貼り付けるとすぐに変換が始まります。YouTube、X、SoundCloud のほか、動画や音声ファイルへの直接リンクにも対応しています。
+- **URLから保存するには**、「URL」タブで保存形式を選び、リンクを貼り付けます。初期設定では、動画は保存ボタンを押すと、音声はリンクを貼ると保存が始まります。「貼り付けたら自動で保存」の設定は音声と動画で別々に記憶されます。YouTube、X、SoundCloud のほか、動画や音声ファイルへの直接リンクにも対応しています。
 
 音声だけを保存する場合は **Audio** から MP3・M4A・WAV・FLAC のいずれかを選びます。WAV と FLAC は「元の音質を維持」がオンになっています。サンプルレートやビット深度を指定したいときはオフにしてください。
 
-動画は **Video** から H.264・H.265（HEVC）・AV1 を選べます。保存形式はすべて MP4 です。迷ったら、多くの機器で再生できる H.264 を選んでください。
+**動画をそのまま保存する**　「URL」タブで **Video** の **Original** を選び、YouTube や X のリンク、または動画の直接リンクを貼り付けて「**元のまま保存**」をクリックします。配信されている映像と音声を再エンコードせずに MP4 で保存します。MP4 に対応していない形式は MKV で保存します。
 
-MP4 では「**元の音声を優先**」が初期設定でオンになっています。映像を変換しても、対応する AAC 音声は再エンコードせずにそのまま保存します。音声をそのまま使えない場合は AAC 256 kbps に変換します。ファイルサイズの上限を指定すると、必要に応じて音声のビットレートも下がります。
+**動画を変換する**　AV1 など、機器によっては再生できない形式があります。スマホやパソコンで幅広く再生できる形式に変換するには **MP4 / H.264** を選んでください。H.265（HEVC）や AV1 も選べます。解像度やフレームレートを元のままにしても、変換時に映像は再エンコードされます。
+
+**保存前にサイズを確認する**　リンク先の情報を取得できる場合は、Original、MP3（V0 を除く）、M4A、WAV で保存サイズの目安が表示されます。Original では映像と音声のコーデックも確認できます。容量を指定して動画を保存する場合は MP4 への変換を選び、「出力ファイルサイズの上限」を設定してください。
+
+MP4 への変換では「**元の音声を優先**」が初期設定でオンになっています。映像を変換しても、対応する AAC 音声は再エンコードせずにそのまま保存します。音声をそのまま使えない場合は AAC 256 kbps に変換します。ファイルサイズの上限を指定すると、必要に応じて音声のビットレートも下がります。
 
 音質を自分で指定するには「元の音声を優先」をオフにしてください。128・192・256・320 kbps から選べます。一度オンにしても、手動で選んだ値は記憶されます。この設定は「編集」での保存には影響しません。
 
@@ -123,10 +127,14 @@ Choose a theme using the swatches next to **Settings**. The app remembers your s
 
 ### Convert audio or video
 
-Choose MP3, M4A, WAV, or FLAC under **Audio**. The **Video** options all save MP4 files. Choose H.264 for broad compatibility, or H.265 (HEVC) or AV1 for devices that support them.
+Choose MP3, M4A, WAV, or FLAC under **Audio**. Under **Video**, choose **MP4 / H.264** for broad compatibility, or H.265 (HEVC) or AV1 for devices that support them. These options re-encode the video even if you keep the original resolution and frame rate.
 
-- **From a URL** — Choose a format and paste a YouTube, X, SoundCloud, or direct media link. By default, conversion starts as soon as you paste.
+- **From a URL** — Choose a format and paste a YouTube, X, SoundCloud, or direct media link. By default, videos wait for you to click the save button, while audio saves as soon as you paste. The app remembers **Save on paste** separately for audio and video.
 - **From your PC** — Drop a file into the app, choose a format, and click **Convert and save**.
+
+**Save without re-encoding** — In the **URL** tab, choose **Original** under **Video**, paste a YouTube, X, or direct video link, and click **Save original**. The app saves the video and audio streams as MP4, or MKV if MP4 doesn’t support the codecs. Some devices may not play formats such as AV1.
+
+**Check the size before saving** — When the link provides enough information, you’ll see a size estimate for Original, MP3 (except V0), M4A, and WAV. Original also shows the expected video and audio codecs when available. To set a file size limit, choose an MP4 conversion and click **Output file size limit**.
 
 **Prefer Source Audio** is on by default for MP4 conversions. The app copies compatible AAC audio without re-encoding it, even when you change the video codec. Other audio is converted to 256 kbps AAC. If you set a file size limit, the app may lower the audio bitrate to fit.
 
