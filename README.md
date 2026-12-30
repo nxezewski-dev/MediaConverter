@@ -1,11 +1,12 @@
 # Media Converter
 
+**[最新版をダウンロード（.exe）](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)**　·　**[Download the latest version (.exe)](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)**
+
 Windows 10 / 11 (x64)　MP4&nbsp;·&nbsp;MKV&nbsp;·&nbsp;MP3&nbsp;·&nbsp;M4A&nbsp;·&nbsp;WAV&nbsp;·&nbsp;FLAC
 
 | 日本語 | English |
 | :--- | :--- |
 | 動画や音声を変換・切り抜き・結合できるWindowsアプリです。動画のサイズ指定や曲のテンポ（BPM）の自動解析にも対応しています。 | Convert audio and video, trim and join compatible clips, compress videos to fit a file size limit, and detect BPM. |
-| **[最新版をダウンロード（.exe）](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** | **[Download the latest version (.exe)](https://github.com/nxezewski-dev/MediaConverter/releases/latest/download/MediaConverter.exe)** |
 | ダウンロードした `MediaConverter.exe` を開き、<br>「**取得して開始**」をクリックします。 | Open `MediaConverter.exe`, select **ENG**,<br>then click **Download and install**. |
 | 初回は約255 MBのダウンロードが必要です。 | Setup downloads about 255 MB. |
 | [更新履歴](https://github.com/nxezewski-dev/MediaConverter/releases) | [Release notes](https://github.com/nxezewski-dev/MediaConverter/releases) |
@@ -56,26 +57,27 @@ MP4 への変換では「**元の音声を優先**」が初期設定でオンに
 4. 残したい区間にチェックを付けます。タイムラインと一覧の色・番号は共通です。区間を右クリックすると、その区間を再生したり、「この区間だけを選択」で残す区間を一つに絞ったりできます。
 5. 「選択した区間を保存」をクリックします。初期設定では、チェックした区間が1つずつ元のファイルと同じフォルダに保存されます。斜線が付いた区間は保存されません。
 
-**途中だけカットして、前後をつなぐには**　残す区間を2つ以上選び、「**1つに結合**」→「**1つにまとめて保存**」をクリックします。たとえば1番と3番を選ぶと、2番を除いた1本の動画になります。
+**途中だけカットして、前後をつなぐには**　残す区間を2つ以上選び、「**1つに結合**」を選びます。必要に応じてチェック欄の左にある6つの点をドラッグして順番を変え、「**1つにまとめて保存**」をクリックします。たとえば1番と3番を選ぶと、2番を除いた1本の動画になります。
 
 「分割をすべて解除」を押すと、今のタブの分割をまとめて取り消せます。元に戻すには `Ctrl+Z` を押します。
 
 「サイズ上限」が「制限なし」のときは、再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻から少しずれることがあります。字幕やチャプター、2本目以降の映像トラックは引き継ぎません。
 
-作業の途中で閉じても、同じ素材を開けば続きから編集できます。保存先や、保存後に編集記録を消すかどうかは **設定 → 編集** で変更できます。
+初期設定では、同じファイルを開き直すと分割位置とチェックが復元されます。結合する順番と保存方法はリセットされます。保存先や、保存後に編集記録を消すかどうかは **設定 → 編集** で変更できます。
 
 元のファイルは初期設定では残ります。「**保存後に元のファイルをごみ箱に移動**」をオンにすると、1つの素材から選んだ区間をすべて無劣化で保存したあとに、元のファイルをごみ箱に移します。必要なときはごみ箱から復元できます。ごみ箱が使えない場合は元の場所に残ります。
 
 ### 複数のファイルをつなげる
 
 1. 「編集」にまとめてドロップするか、「追加」をクリックしてファイルを選びます。一度に開けるファイルは最大16個です。
-2. 「**つなげて編集**」を選びます。ファイルごとに編集して保存したいときは「**別々に開く**」を選んでください。
-3. 上のタブをドラッグするか、左右のボタンで再生順に並べます。各タブでは、必要な区間だけ選べます。ファイルを丸ごと使う場合は、分割せずにそのまま進めます。
-4. 「**1つに結合**」が選ばれていることと合計時間を確認し、「**タブ順に結合して保存**」をクリックします。
+2. 「**つなげて編集**」を選ぶと、すべてのファイルが1本のタイムラインに並びます。ファイルごとに別のタブで編集する場合は「**別々に開く**」を選びます。
+3. 必要なところで分割し、残したい区間にチェックを付けます。ファイル全体を使う場合は、分割する必要はありません。
+4. 「**結合する順番**」で、チェック欄の左にある6つの点を上下にドラッグします。移動しても区間の番号と色は変わりません。「**元の順に戻す**」を押すと、分割位置やチェックを保ったまま並び順だけを戻せます。
+5. 再生ボタンを押すと、チェックした区間だけを上から順に確認できます。合計時間を確認し、「**結合して保存**」をクリックします。
 
-初期設定では、先頭のタブのファイルと同じフォルダに `試合 joined.mp4` のような名前で保存されます。複数のファイルを結合した場合は、ごみ箱に移す設定がオンでも、元のファイルはすべて残ります。
+初期設定では、先頭に選んだ区間の元ファイルと同じフォルダに、`試合 joined.mp4` のような名前で保存されます。複数のファイルを結合した場合は、ごみ箱に移す設定がオンでも、元のファイルはすべて残ります。
 
-再エンコードせずに結合できるのは、形式やコーデック、解像度、映像の向き、音声の設定などが合うファイルです。選んだ区間の合計で **60分・8 GiB** までです。タブの並びは、アプリを閉じるとリセットされます。
+再エンコードせずに結合できるのは、形式やコーデック、解像度、映像の向き、音声の設定などが合うファイルです。選んだ区間の合計で **60分・8 GiB** までです。
 
 ### 動画を指定したサイズ以内に収める
 
@@ -154,26 +156,27 @@ Audio goes to `MediaConverter/Audio` and video to `MediaConverter/Video`. Click 
 4. Check the segments you want to keep. Colors and numbers match across the timeline and the list. Right-click a segment to preview it or choose **Select only this segment**.
 5. Click **Save selected segments**. Striped segments are skipped. By default, the app saves each selected segment as a separate file next to the original, with a name like `Match cut.mp4`.
 
-**To cut out the middle and keep one file**, select two or more segments and choose **Join into one** → **Save as one file**. For example, keep segments 1 and 3 to remove segment 2.
+**To cut out the middle and keep one file**, select two or more segments and choose **Join into one**. Drag the six dots next to a checkbox to change the order, then click **Save as one file**. For example, keep segments 1 and 3 to remove segment 2.
 
 Click **Clear all cuts** to remove all cuts in the current tab. Press `Ctrl+Z` to undo.
 
 With **Size limit** set to **No limit**, clips are saved without re-encoding. Cuts snap to video keyframes or audio packet boundaries. The actual cut may be earlier or later than the time you choose. Subtitles, chapters, and additional video tracks aren’t included.
 
-If you close the app mid-edit, reopen the same file to pick up where you left off. Open **Settings → Edit** to change where clips are saved or clear saved edits after export.
+By default, reopening the same file restores your cuts and selections. The join order and save mode reset. Open **Settings → Edit** to change where clips are saved or clear saved edits after export.
 
 The app keeps originals by default. If you enable **Move the original to the Recycle Bin after export**, the app moves the original only after all selected segments from a single file have been saved without re-encoding. You can restore it from the Recycle Bin. If the Recycle Bin is unavailable, the original stays in its folder.
 
 ### Join multiple files
 
 1. Drop up to 16 files into **Edit** or click **Add**.
-2. Choose **Edit together** to join them, or **Open separately** to work on each one individually.
-3. Drag tabs or use the arrow buttons to set the order. In each tab, select the segments you want to keep. To include an entire file, leave it as is.
-4. Make sure **Join into one** is selected, check the total time, and click **Join in tab order**.
+2. Choose **Edit together** to put all the files on one timeline. To work on each file in its own tab, choose **Open separately**.
+3. Split the clips as needed and check the segments you want to keep. To include an entire file, leave it uncut.
+4. Under **Join order**, drag the six dots to the left of a checkbox up or down. Each segment keeps its number and color. **Reset order** restores the original sequence without changing your cuts or selections.
+5. Press Play to preview only the checked segments, from top to bottom. Check the total duration, then click **Join and save**.
 
-By default, the result is saved next to the first file, with a name like `Match joined.mp4`. Joining multiple files always keeps all originals, even if the Recycle Bin option is on.
+By default, the app saves the result next to the source file for the first selected segment, with a name like `Match joined.mp4`. Joining multiple files always keeps all originals, even if the Recycle Bin option is on.
 
-To join files without re-encoding, their formats, codecs, resolutions, video orientation, and audio settings must be compatible. The combined selection is limited to **60 minutes and 8 GiB**. Tab order resets when you close the app.
+To join files without re-encoding, their formats, codecs, resolutions, video orientation, and audio settings must be compatible. The combined selection is limited to **60 minutes and 8 GiB**.
 
 ### Fit a video within a file size limit
 
