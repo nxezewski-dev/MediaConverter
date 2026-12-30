@@ -63,9 +63,17 @@ MP4 への変換では「**元の音声を優先**」が初期設定でオンに
 
 「サイズ上限」が「制限なし」のときは、再エンコードせずに切り抜きます。動画はキーフレーム、音声はデータの区切りに合わせるため、指定した時刻から少しずれることがあります。字幕やチャプター、2本目以降の映像トラックは引き継ぎません。
 
-初期設定では、同じファイルを開き直すと分割位置とチェックが復元されます。結合する順番と保存方法はリセットされます。保存先や、保存後に編集記録を消すかどうかは **設定 → 編集** で変更できます。
+編集中の分割位置とチェックは自動で記録され、同じファイルを開くと復元されます。結合する順番と保存方法はリセットされます。初期設定では、保存が完了するとそのファイルの編集記録を消去します。保存後も記録を残したい場合は、**設定 → 編集** で「保存後にこのファイルの編集記録を消去」をオフにしてください。
 
-元のファイルは初期設定では残ります。「**保存後に元のファイルをごみ箱に移動**」をオンにすると、1つの素材から選んだ区間をすべて無劣化で保存したあとに、元のファイルをごみ箱に移します。必要なときはごみ箱から復元できます。ごみ箱が使えない場合は元の場所に残ります。
+### 保存後の元ファイルをどうするか選ぶ
+
+**設定 → 編集** で「**切り抜き後の元ファイル**」と「**結合後の元ファイル**」を別々に設定できます。初期設定はどちらも「**毎回確認**」です。
+
+- **毎回確認**　保存前に、元ファイルを残すか、ごみ箱に移すかを選びます。
+- **そのまま残す**　確認画面を表示せず、元ファイルを残します。
+- **自動でごみ箱に移動**　すべての保存が完了してから、元ファイルをごみ箱に移します。ごみ箱が使えない場合は元の場所に残ります。
+
+同じファイルの複数の区間を1本にまとめる場合は、切り抜きの設定が適用されます。旧版で自動移動をオンにしていた場合は、切り抜きの設定に引き継がれます。
 
 ### 複数のファイルをつなげる
 
@@ -75,7 +83,7 @@ MP4 への変換では「**元の音声を優先**」が初期設定でオンに
 4. 「**結合する順番**」で、チェック欄の左にある6つの点を上下にドラッグします。移動しても区間の番号と色は変わりません。「**元の順に戻す**」を押すと、分割位置やチェックを保ったまま並び順だけを戻せます。
 5. 再生ボタンを押すと、チェックした区間だけを上から順に確認できます。合計時間を確認し、「**結合して保存**」をクリックします。
 
-初期設定では、先頭に選んだ区間の元ファイルと同じフォルダに、`試合 joined.mp4` のような名前で保存されます。複数のファイルを結合した場合は、ごみ箱に移す設定がオンでも、元のファイルはすべて残ります。
+初期設定では、先頭に選んだ区間の元ファイルと同じフォルダに、`試合 joined.mp4` のような名前で保存されます。「毎回確認」では、**残す元ファイルにチェックを入れます**。最初はすべてチェックされています。チェックを外したファイルだけが、保存後にごみ箱に移ります。
 
 再エンコードせずに結合できるのは、形式やコーデック、解像度、映像の向き、音声の設定などが合うファイルです。選んだ区間の合計で **60分・8 GiB** までです。
 
@@ -86,9 +94,17 @@ MP4 への変換では「**元の音声を優先**」が初期設定でオンに
 
 **上限は保存するファイルごとに適用されます。** たとえば上限を 20 MB にして2つの区間を個別に保存すると、それぞれが 20 MB 以内になります。結合する場合は、完成した1本が 20 MB 以内になります。保存後はファイル名の横で1本ずつサイズを確認できます。
 
-「編集」でサイズを指定すると、動画を再エンコードして MP4 に圧縮します。音声がある場合は先頭の音声トラックだけを AAC 128 kbps で保存します。ごみ箱の設定にかかわらず、元のファイルは残ります。
+「編集」でサイズを指定すると、動画を再エンコードして MP4 に圧縮します。音声がある場合は先頭の音声トラックだけを AAC 128 kbps で保存します。圧縮する場合も、元ファイルの扱いは切り抜き・結合の設定に従います。
 
 上限に合わせてビットレートを調整するため、画質が下がることがあります。収まらない場合は上限を大きくするか、動画を短くしてください。1 MB は 1,000,000 バイトです。
+
+### キャッシュや編集記録を整理する
+
+**設定 → ストレージ管理** で、表示キャッシュ、編集用の一時ファイル、編集記録を個別に削除できます。元の動画や音声、保存したファイル、アプリの設定は残ります。
+
+- 強制終了などで残った一時ファイルは、次回起動時に自動で整理されます。使用中のファイルや復旧用のコピーは対象外です。
+- 旧版の一時ファイルは自動では削除されません。「一括削除」で、24時間以上更新されていないものをごみ箱に移せます。
+- 一時ファイルや編集記録を整理するには、「編集」で開いているファイルをすべて閉じてください。消去した編集記録は元に戻せません。
 
 ### アプリを更新する
 
@@ -162,9 +178,17 @@ Click **Clear all cuts** to remove all cuts in the current tab. Press `Ctrl+Z` t
 
 With **Size limit** set to **No limit**, clips are saved without re-encoding. Cuts snap to video keyframes or audio packet boundaries. The actual cut may be earlier or later than the time you choose. Subtitles, chapters, and additional video tracks aren’t included.
 
-By default, reopening the same file restores your cuts and selections. The join order and save mode reset. Open **Settings → Edit** to change where clips are saved or clear saved edits after export.
+The app remembers your cuts and selections when you reopen a file. The join order and save mode reset. By default, it clears those edits after a successful export. To keep them, turn off **Clear this file’s edit history after export** in **Settings → Edit**.
 
-The app keeps originals by default. If you enable **Move the original to the Recycle Bin after export**, the app moves the original only after all selected segments from a single file have been saved without re-encoding. You can restore it from the Recycle Bin. If the Recycle Bin is unavailable, the original stays in its folder.
+### Choose what happens to originals
+
+In **Settings → Edit**, set **Original after trimming** and **Originals after joining** separately. Both default to **Ask every time**.
+
+- **Ask every time** — Before export, choose whether to keep the originals or move them to the Recycle Bin after saving.
+- **Keep in place** — Keep the originals without asking.
+- **Move to Recycle Bin** — Move the originals automatically after all exports succeed. If the Recycle Bin is unavailable, the files stay in their original folders.
+
+Joining segments from a single file uses the trimming setting. If you previously enabled automatic moves to the Recycle Bin, that choice carries over to trimming.
 
 ### Join multiple files
 
@@ -174,7 +198,7 @@ The app keeps originals by default. If you enable **Move the original to the Rec
 4. Under **Join order**, drag the six dots to the left of a checkbox up or down. Each segment keeps its number and color. **Reset order** restores the original sequence without changing your cuts or selections.
 5. Press Play to preview only the checked segments, from top to bottom. Check the total duration, then click **Join and save**.
 
-By default, the app saves the result next to the source file for the first selected segment, with a name like `Match joined.mp4`. Joining multiple files always keeps all originals, even if the Recycle Bin option is on.
+By default, the app saves the result next to the source file for the first selected segment, with a name like `Match joined.mp4`. With **Ask every time**, **keep the box checked next to each file you want to keep**. All files start checked. Only the files you uncheck move to the Recycle Bin after export.
 
 To join files without re-encoding, their formats, codecs, resolutions, video orientation, and audio settings must be compatible. The combined selection is limited to **60 minutes and 8 GiB**.
 
@@ -185,9 +209,17 @@ To join files without re-encoding, their formats, codecs, resolutions, video ori
 
 **The limit applies to each output file.** With a 20 MB limit, two clips saved separately can each be up to 20 MB. Join them and the whole video will fit within 20 MB. After export, you can see each clip’s size next to its file name.
 
-Setting a limit in **Edit** re-encodes the video as an MP4. If there’s audio, only the first audio track is saved, as 128 kbps AAC. The original stays in place even if the Recycle Bin option is on.
+Setting a limit in **Edit** re-encodes the video as an MP4. If there’s audio, only the first audio track is saved, as 128 kbps AAC. Your settings for originals after trimming or joining also apply to compressed exports.
 
 Lowering the bitrate to meet the limit can reduce picture quality. If a video won’t fit, increase the limit or shorten the clip. One MB is 1,000,000 bytes.
+
+### Manage storage
+
+In **Settings → Storage**, you can clear the display cache, temporary editing files, and saved edits separately. This leaves your original media, exports, and app settings intact.
+
+- On startup, the app clears leftover temporary files from interrupted editing sessions. It skips files in use and recovery copies.
+- Temporary files from earlier versions stay in place until you choose **Delete all**. This moves copies that haven’t changed in at least 24 hours to the Recycle Bin.
+- Close all files in **Edit** before clearing temporary files or saved edits. Clearing saved edits can’t be undone.
 
 ### Update the app
 
